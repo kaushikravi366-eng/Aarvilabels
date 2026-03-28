@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aarvi Labels</title>
+<style>
+body { margin:200; font-family:Arial; background:#f4f4f4; }
+header { display:flex; justify-content:space-between; align-items:center; padding:10px 20px; background:linear-gradient(135deg,#0f2027,#2c5364); color:white; }
+header img { height:90px; }
+header h1 { margin:0; font-size:50px; }
+.hamburger { font-size:30px; cursor:pointer; }
+.menu { display:none; position:absolute; top:60px; right:20px; background:white; color:black; border-radius:10px; box-shadow:0 5px 10px rgba(0,0,0,0.3); width:200px; padding:10px; z-index:1000; }
+.menu div { padding:10px; cursor:pointer; border-bottom:1px solid #ccc; }
+.menu div:last-child { border-bottom:none; }
+.menu div:hover { background:#f0f0f0; }
+.category { margin:20px; }
+.category h2 { margin-bottom:10px; }
+.subcategory { cursor:pointer; color:#007bff; margin:5px 0; }
+.subcategory:hover { text-decoration:underline; }
+.subcat-products { display:none; margin-left:15px; margin-bottom:15px; gap:20px; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); display:grid; }
+.product { background:white; border-radius:10px; overflow:hidden; box-shadow:0 5px 10px rgba(0,0,0,0.2);}
+.product img { width:100%; height:200px; object-fit:cover;}
+.price { color:green; font-weight:bold; padding:10px; }
+.whatsapp { display:block; margin:10px; padding:10px; background:#25D366; color:white; text-align:center; text-decoration:none; border-radius:5px;}
+.section-content input, .section-content textarea { width:100%; padding:8px; margin:5px 0; border-radius:5px; border:1px solid #ccc; }
+.section-content button { padding:10px; width:100%; background:green; color:white; border:none; border-radius:5px; cursor:pointer; margin-top:5px; }
+.section-content button:hover { background:#006400; }
+</style>
+</head>
+<body>
+
+<header>
+    <div style="display:flex; align-items:center;">
+        <img id="companyLogo" src="">
+        <h1 style="margin-left:10px;">Aarvi Labels</h1>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+</header>
+
+<!-- Hamburger Menu -->
+<div class="menu" id="menu">
+    <div onclick="toggleSection('about')">About Us</div>
+    <div onclick="toggleSection('contact')">Contact Info</div>
+    <div onclick="toggleSection('query')">Submit Query</div>
+</div>
+
+<!-- Sections for menu -->
+<div class="section-content" id="about" style="display:none; margin:20px; background:white; padding:10px; border-radius:10px;">
+    <h3>About Us</h3>
+    <p id="aboutText">Aarvi Labels is a leading manufacturer of high-quality printed and woven labels and tags, dedicated to helping businesses elevate their brand identity. With years of expertise in label production, we provide customized solutions for apparel, accessories, packaging, and promotional products, ensuring every detail represents your brand perfectly.
+<p id="aboutText">
+We pride ourselves on fast turnaround times, allowing our clients to receive their orders quickly without compromising on quality. Whether you need small batches or bulk orders, our streamlined processes ensure efficiency and reliability.
+<p id="aboutText">
+Our Products
+<p id="aboutText">
+Printed Labels
+<p id="aboutText">
+Full-color designs with vibrant inks
+Durable, water- and fade-resistant materials
+Ideal for branding, product information, or care instructions
+<p id="aboutText">
+Woven Labels
+<p id="aboutText">
+High-quality jacquard and damask weaving
+Soft, durable, and professional finish
+Customizable sizes, shapes, and threads for a premium look
+<p id="aboutText">
+Tags
+<p id="aboutText">
+Hang tags, swing tags, and brand tags
+Custom shapes, materials, and finishes
+Perfect for retail, apparel, and promotional products
+<p id="aboutText">
+Why Choose Us
+<p id="aboutText">
+Fast Turnaround: Orders processed quickly without compromising quality
+<p id="aboutText">
+Customization: Fully tailored designs to match your brand identity
+<p id="aboutText">
+Premium Quality: Durable labels and tags that withstand wear and tear
+<p id="aboutText">
+Reliable Service: Professional support from design to delivery
+<p id="aboutText">
+Our Mission
+<p id="aboutText">
+
+To provide businesses with top-quality labels and tags that enhance brand recognition, while ensuring fast and reliable order fulfillment.
+
+<p id="aboutText">
+Our Vision
+<p id="aboutText">
+
+To be the preferred label and tag manufacturer recognized for speed, quality, and exceptional customer service.
+<p id="aboutText">
+
+Contact Us
+<p id="aboutText">
+
+Address: shankarpura , Burari
+<p id="aboutText">
+Phone: +91 8529540575
+<p id="aboutText">
+Email: Kaushikravi366@gmail.com
+.</p>
+</div>
+
+<div class="section-content" id="contact" style="display:none; margin:20px; background:white; padding:10px; border-radius:10px;">
+    <h3>Contact Info</h3>
+    <p id="contactText">Email: info@aarvilabels.com<br>Phone: +91 XXXXX XXXXX</p>
+</div>
+
+<div class="section-content" id="query" style="display:none; margin:20px; background:white; padding:10px; border-radius:10px;">
+    <h3>Submit Query</h3>
+    <input type="text" id="userName" placeholder="Your Name">
+    <input type="email" id="userEmail" placeholder="Your Email">
+    <textarea id="userQuery" placeholder="Your Message"></textarea>
+    <button onclick="saveQuery()">Submit</button>
+    <p id="queryMsg" style="color:green;"></p>
+</div>
+
+<!-- Categories and Subcategories -->
+<div id="categories"></div>
+
+<script>
+// Show logo
+const logo = localStorage.getItem("companyLogo");
+if(logo) document.getElementById("companyLogo").src = logo;
+
+// Hamburger toggle
+function toggleMenu(){
+    const menu = document.getElementById("menu");
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+
+// Show selected section
+function toggleSection(id){
+    document.getElementById("menu").style.display="none"; // hide menu
+    ['about','contact','query'].forEach(s => {
+        document.getElementById(s).style.display = (s===id) ? "block" : "none";
+    });
+}
+
+// Save query
+function saveQuery(){
+    const name = document.getElementById('userName').value.trim();
+    const email = document.getElementById('userEmail').value.trim();
+    const query = document.getElementById('userQuery').value.trim();
+    if(!name || !email || !query){ alert('Fill all fields!'); return;}
+    const queries = JSON.parse(localStorage.getItem('queries')) || [];
+    queries.push({name,email,query,date:new Date().toLocaleString()});
+    localStorage.setItem('queries', JSON.stringify(queries));
+    document.getElementById('queryMsg').innerText = 'Query submitted ✅';
+    document.getElementById('userName').value=''; document.getElementById('userEmail').value=''; document.getElementById('userQuery').value='';
+}
+
+// Load categories and subcategories with toggle products
+document.addEventListener("DOMContentLoaded", function(){
+    const products = JSON.parse(localStorage.getItem("products")) || [];
+    const mainCategories = ["Printed Labels","Woven Labels","Tags","Patches"];
+    const categoriesDiv = document.getElementById("categories");
+
+    mainCategories.forEach(cat=>{
+        const catDiv = document.createElement("div");
+        catDiv.classList.add("category");
+        catDiv.innerHTML = `<h2>${cat}</h2>`;
+
+        const subcats = [...new Set(products.filter(p=>p.category===cat).map(p=>p.subcategory))];
+        subcats.forEach(sub=>{
+            const subDiv = document.createElement("div");
+            subDiv.classList.add("subcategory");
+            subDiv.textContent = sub;
+
+            const prodContainer = document.createElement("div");
+            prodContainer.classList.add("subcat-products");
+
+            subDiv.addEventListener("click", ()=>{
+                if(prodContainer.style.display === "none" || prodContainer.style.display===""){
+                    prodContainer.innerHTML="";
+                    products.filter(p=>p.category===cat && p.subcategory===sub)
+                    .forEach(p=>{
+                        const prodHTML = document.createElement("div");
+                        prodHTML.classList.add("product");
+                        prodHTML.innerHTML=`
+                            <img src="${p.image}">
+                            <h3>${p.name}</h3>
+                            <p>${p.desc}</p>
+                            <p class="price">₹${p.price}</p>
+                            <a class="whatsapp" href="https://wa.me/91XXXXXXXXXX?text=I want ${p.name}">Order on WhatsApp</a>
+                        `;
+                        prodContainer.appendChild(prodHTML);
+                    });
+                    prodContainer.style.display="grid";
+                } else {
+                    prodContainer.style.display="none";
+                }
+            });
+
+            catDiv.appendChild(subDiv);
+            catDiv.appendChild(prodContainer);
+        });
+
+        categoriesDiv.appendChild(catDiv);
+    });
+});
+</script>
+
+</body>
+</html>
